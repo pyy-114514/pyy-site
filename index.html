@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ポヨヨ・サイト</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .site-header {
+      background: #c7c7c7;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-icon {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #eeeeee;
+      flex-shrink: 0;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(24px, 7.6vw, 54px);
+      line-height: 1.1;
+      color: #ff79b0;
+      -webkit-text-stroke: 6px #111111;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff);
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 12px 40px;
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: clamp(18px, 4.8vw, 28px);
+      line-height: 1.25;
+      color: #ffffff;
+      -webkit-text-stroke: 5px #111111;
+      paint-order: stroke fill;
+    }
+
+    .links-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(8px, 2.2vw, 18px);
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.12s ease;
+      overflow: hidden;
+    }
+
+    .link-btn:active {
+      transform: scale(0.95);
+    }
+
+    .link-youtube {
+      background: #ff0000;
+      border-radius: 22% / 30%;
+      aspect-ratio: 4 / 3;
+      color: #ffffff;
+    }
+
+    .link-niconico {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .link-x {
+      background: #000000;
+      color: #ffffff;
+      border-radius: 4px;
+    }
+
+    .link-otomad {
+      background: #a47db8;
+      color: #ffffff;
+      border-radius: 4px;
+    }
+
+    .link-note {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #ececec;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      font-size: clamp(22px, 6.2vw, 40px);
+      font-weight: 900;
+      font-family: Arial, sans-serif;
+    }
+
+    .link-btn svg {
+      width: 68%;
+      height: 68%;
+      display: block;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 3vw, 28px);
+    }
+
+    .col-heading {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: clamp(16px, 4.4vw, 26px);
+      line-height: 1.2;
+      color: #ffffff;
+      -webkit-text-stroke: 5px #111111;
+      paint-order: stroke fill;
+      white-space: nowrap;
+    }
+
+    .gray-box {
+      background: #e2e2e2;
+      min-height: 240px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card {
+      display: block;
+      background: #ffffff;
+      padding: 8px;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #111111;
+      font-family: sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .card video,
+    .card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 6px;
+      background: #000000;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: #666666;
+    }
+
+    .card-title {
+      font-weight: 700;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <img class="site-icon" src="icon.png" alt="ポヨヨ・サイト アイコン" onerror="this.style.visibility='hidden'">
+    <h1 class="site-title">ポヨヨ・サイト</h1>
+  </header>
+
+  <main class="container">
+    <h2 class="section-heading">・主な活動リンク</h2>
+
+    <nav class="links-row" aria-label="主な活動リンク">
+      <a class="link-btn link-youtube" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="9,6 19,12 9,18"></polygon>
+        </svg>
+      </a>
+
+      <a class="link-btn link-niconico" href="https://nicovideo.jp" target="_blank" rel="noopener" aria-label="ニコニコ動画">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M22 10 L32 19 L42 10"></path>
+          <rect x="8" y="19" width="48" height="33" rx="4"></rect>
+          <circle cx="21" cy="31" r="2.2" fill="currentColor" stroke="none"></circle>
+          <circle cx="43" cy="29" r="2.2" fill="currentColor" stroke="none"></circle>
+          <polygon points="32,37 28,43 36,43" fill="currentColor" stroke="none"></polygon>
+          <line x1="18" y1="52" x2="14" y2="58"></line>
+          <line x1="46" y1="52" x2="50" y2="58"></line>
+        </svg>
+      </a>
+
+      <a class="link-btn link-x" href="https://x.com" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4l11.5 16h4.5L8.5 4H4z"></path>
+          <path d="M20 4L4 20"></path>
+        </svg>
+      </a>
+
+      <a class="link-btn link-otomad" href="https://otomad.site" target="_blank" rel="noopener" aria-label="オトマッド・サイト">
+        <svg viewBox="0 0 64 64" fill="currentColor">
+          <ellipse cx="26" cy="20" rx="5" ry="11" transform="rotate(-25 26 20)"></ellipse>
+          <ellipse cx="42" cy="24" rx="11" ry="5" transform="rotate(-15 42 24)"></ellipse>
+          <ellipse cx="40" cy="42" rx="5" ry="11" transform="rotate(-35 40 42)"></ellipse>
+          <ellipse cx="22" cy="40" rx="11" ry="5" transform="rotate(-35 22 40)"></ellipse>
+        </svg>
+      </a>
+
+      <a class="link-btn link-note" href="https://note.com" target="_blank" rel="noopener" aria-label="note">
+        n
+      </a>
+    </nav>
+
+    <section class="columns">
+      <div>
+        <h2 class="col-heading">新着動画</h2>
+        <div class="gray-box" id="videos-list"></div>
+      </div>
+
+      <div>
+        <h2 class="col-heading">新着投稿</h2>
+        <div class="gray-box" id="posts-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MANUAL_VIDEOS = [
+      { source: "ニコニコ", date: "2026-12-19", title: "叢雨ハネムーン", nicovideoId: "sm47184874" }
+    ];
+
+    const MANUAL_POSTS = [
+      { source: "note", date: "2026-12-19", title: "note の記事一覧を見る", url: "https://note.com" }
+    ];
+
+    function buildPlayerUrl(base, id) {
+      return base + encodeURIComponent(id);
+    }
+
+    function renderVideos(items) {
+      const box = document.getElementById("videos-list");
+      box.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        if (item.nicovideoId) {
+          const iframe = document.createElement("iframe");
+          iframe.src = buildPlayerUrl("https://nicovideo.jp", item.nicovideoId);
+          iframe.title = item.title || "";
+          iframe.allowFullscreen = true;
+          card.appendChild(iframe);
+        } else if (item.youtubeId) {
+          const iframe = document.createElement("iframe");
+          iframe.src = buildPlayerUrl("https://youtube.com", item.youtubeId);
+          iframe.title = item.title || "";
+          iframe.allowFullscreen = true;
+          card.appendChild(iframe);
+        } else if (item.mp4) {
+          const video = document.createElement("video");
+          video.src = item.mp4;
+          video.controls = true;
+          video.playsInline = true;
+          card.appendChild(video);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "card-date";
+        meta.textContent = [item.date, item.source].filter(Boolean).join(" ・ ");
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title || "";
+
+        card.append(meta, title);
+        box.appendChild(card);
+      });
+    }
+
+    function renderPosts(items) {
+      const box = document.getElementById("posts-list");
+      box.innerHTML = "";
+      items.forEach((item) => {
+        const el = document.createElement(item.url ? "a" : "div");
+        el.className = "card";
+        if (item.url) {
+          el.href = item.url;
+          el.target = "_blank";
+          el.rel = "noopener";
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "card-date";
+        meta.textContent = [item.date, item.source].filter(Boolean).join(" ・ ");
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title || "";
+
+        el.append(meta, title);
+        box.appendChild(el);
+      });
+    }
+
+    async function loadAll() {
+      let feed = { videos: [], posts: [] };
+      try {
+        const res = await fetch("./feed.json?t=" + Date.now());
+        if (res.ok) feed = await res.json();
+      } catch (_) {}
+
+      const videos = [...MANUAL_VIDEOS, ...(feed.videos || [])]
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const posts = [...MANUAL_POSTS, ...(feed.posts || [])]
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      renderVideos(videos);
+      renderPosts(posts);
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>
