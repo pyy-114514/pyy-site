@@ -19,8 +19,8 @@ body {
 }
 
 .site-icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   object-fit: cover;
   border-radius: 10px;
   border: 2px solid #141414;
@@ -37,7 +37,7 @@ body {
 
 .site-logo {
   max-width: 100%;
-  max-height: 64px;
+  max-height: 88px;
   width: auto;
   height: auto;
   display: block;
@@ -107,7 +107,7 @@ body {
 }
 
 .container {
-  max-width: 960px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 16px 12px 40px;
 }
@@ -135,7 +135,7 @@ body {
   align-items: center;
   justify-content: center;
   aspect-ratio: 1 / 1;
-  padding: 5px;
+  padding: 4px;
   border: 2px solid #141414;
   border-radius: 10px;
   background: #fff;
@@ -143,31 +143,20 @@ body {
   text-decoration: none;
   font-size: 11px;
   font-weight: 700;
+  overflow: hidden;
 }
 
 .link-btn img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: 7px;
   display: block;
 }
 
 .yt { background: #ff0000; color: #fff; }
 .x { background: #000000; color: #fff; }
 .oto { background: #9b6fb0; color: #fff; }
-
-.cols {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  align-items: start;
-}
-
-@media (max-width: 700px) {
-  .cols {
-    grid-template-columns: 1fr;
-  }
-}
 
 .col-title {
   margin: 0 0 8px;
@@ -183,28 +172,27 @@ body {
   background: #fff;
   border: 2px solid #141414;
   border-radius: 10px;
-  padding: 8px;
+  padding: 10px;
   min-height: 120px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .card {
   display: block;
-  padding: 8px;
+  padding: 10px;
   border: 2px solid #141414;
   border-radius: 8px;
   background: #fffafc;
   color: #141414;
-  text-decoration: none;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   word-break: break-word;
 }
@@ -216,10 +204,10 @@ body {
 }
 
 .meta {
-  font-size: 10px;
+  font-size: 11px;
   color: #555;
   font-weight: 400;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .search-input {
@@ -251,16 +239,29 @@ body {
 .chip.active { background: #ffd6e8; }
 .chip.random { background: #fff3b0; }
 
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
 .mini-btn {
-  margin-top: 6px;
-  padding: 4px 8px;
+  display: inline-block;
+  padding: 4px 9px;
   font-size: 11px;
   font-weight: 700;
   color: #141414;
   background: #f3f3f3;
   border: 2px solid #141414;
   border-radius: 6px;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.share-btn {
+  background: #141414;
+  color: #fff;
 }
 
 .embed-frame {
@@ -268,7 +269,7 @@ body {
   aspect-ratio: 16 / 9;
   border: 2px solid #141414;
   border-radius: 6px;
-  margin-top: 6px;
+  margin-top: 8px;
   display: block;
   background: #000;
 }
