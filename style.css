@@ -10,7 +10,7 @@ body {
 
 .site-header {
   display: grid;
-  grid-template-columns: 52px 1fr 44px;
+  grid-template-columns: auto 1fr 44px;
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
@@ -25,12 +25,14 @@ body {
   border-radius: 10px;
   border: 2px solid #141414;
   background: #fff;
+  cursor: pointer;
 }
 
 .logo-wrap {
   display: flex;
   justify-content: center;
   min-width: 0;
+  cursor: pointer;
 }
 
 .site-logo {
@@ -50,6 +52,7 @@ body {
 .close-btn {
   width: 42px;
   height: 42px;
+  justify-self: end;
   font-size: 22px;
   line-height: 1;
   color: #141414;
@@ -158,6 +161,12 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   align-items: start;
+}
+
+@media (max-width: 700px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
 }
 
 .col-title {
