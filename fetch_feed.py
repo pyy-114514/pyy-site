@@ -4,6 +4,9 @@ from email.utils import parsedate_to_datetime
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 errors = []
 
+def u(scheme, parts, path=""):
+    return scheme + "://" + ".".join(parts) + path
+
 def get_text(url, headers=None):
     h = dict(UA)
     if headers:
@@ -26,9 +29,10 @@ def ymd(raw):
 nico_all = []
 try:
     for page in range(1, 20):
-        nico_url = (
-            f"https://nicovideo.jp"
-            f"?sortKey=registeredAt&sortOrder=desc&pageSize=100&page={page}"
+        nico_url = u(
+            "https",
+            ["nvapi", "nicovideo", "jp"],
+            f"/v3/users/134011765/videos?sortKey=registeredAt&sortOrder=desc&pageSize=100&page={page}",
         )
         data = json.loads(
             get_text(nico_url, {"X-Frontend-Id": "6", "X-Frontend-Version": "0"})
@@ -44,7 +48,7 @@ try:
                     "source": "ニコニコ",
                     "date": ymd(ess.get("registeredAt", "")),
                     "title": ess.get("title", ""),
-                    "url": "https://nicovideo.jp" + vid,
+                    "url": u("https", ["www", "nicovideo", "jp"], "/watch/" + vid),
                 })
 except Exception as ex:
     errors.append("nico: " + repr(ex))
@@ -56,7 +60,7 @@ try:
             "yt-dlp",
             "--flat-playlist",
             "--dump-single-json",
-            "https://youtube.com",
+            u("https", ["www", "youtube", "com"], "/@poyoyo-mad/videos"),
         ],
         capture_output=True,
         text=True,
@@ -71,24 +75,26 @@ try:
                     "source": "YouTube",
                     "date": ymd(e.get("upload_date") or ""),
                     "title": e.get("title") or "",
-                    "url": "https://youtube.com" + vid,
+                    "url": u("https", ["www", "youtube", "com"], "/watch?v=" + vid),
                 })
 except Exception as ex:
     errors.append("yt_dlp: " + repr(ex))
 
 yt_rss = []
 try:
-    html = get_text("https://youtube.com")
+    html = get_text(u("https", ["www", "youtube", "com"], "/@poyoyo-mad"))
     m = re.search(r'"externalId":"(UC[0-9A-Za-z_-]{20,})"', html)
     if not m:
         m = re.search(r"channel_id=(UC[0-9A-Za-z_-]{20,})", html)
     if m:
         yt_id = m.group(1)
-        rss = get_text("https://youtube.com" + yt_id)
+        rss = get_text(
+            u("https", ["www", "youtube", "com"], "/feeds/videos.xml?channel_id=" + yt_id)
+        )
         root = ET.fromstring(rss)
         ns = {
-            "a": "http://w3.org",
-            "yt": "http://youtube.com",
+            "a": u("http", ["www", "w3", "org"], "/2005/Atom"),
+            "yt": u("http", ["www", "youtube", "com"], "/xml/schemas/2015"),
         }
         for e in root.findall("a:entry", ns):
             vid = e.findtext("yt:videoId", "", ns)
@@ -97,7 +103,7 @@ try:
                     "source": "YouTube",
                     "date": ymd(e.findtext("a:published", "", ns)),
                     "title": e.findtext("a:title", "", ns),
-                    "url": "https://youtube.com" + vid,
+                    "url": u("https", ["www", "youtube", "com"], "/watch?v=" + vid),
                 })
 except Exception as ex:
     errors.append("yt_rss: " + repr(ex))
@@ -111,7 +117,7 @@ yt_merged = yt_all if yt_all else yt_rss
 
 note_all = []
 try:
-    root = ET.fromstring(get_text("https://note.com"))
+    root = ET.fromstring(get_text(u("https", ["note", "com"], "/pyy_poyoyo/rss")))
     for it in root.findall("./channel/item"):
         note_all.append({
             "source": "note",
