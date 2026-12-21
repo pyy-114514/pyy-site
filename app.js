@@ -3,12 +3,16 @@ const WIP_ITEMS = [
   // { date: "2026-12-21", kind: "没動画", title: "短いテスト映像", file: "wip/test.mp4", memo: "動きの確認用" }
 ];
 
+function u(parts, path) {
+  return "https://" + parts.join(".") + path;
+}
+
 const LINKS = [
-  { label: "YT", cls: "yt", img: "link-youtube.png", url: "https://youtube.com" },
-  { label: "ニコ", cls: "", img: "link-niconico.png", url: "https://nicovideo.jp" },
-  { label: "X", cls: "x", img: "link-x.jpeg", url: "https://x.com" },
-  { label: "oto", cls: "oto", img: "link-otomad.jpg", url: "https://otomad.site" },
-  { label: "note", cls: "", img: "link-note.jpg", url: "https://note.com" }
+  { label: "YT", cls: "yt", img: "link-youtube.png", url: u(["youtube", "com"], "/@poyoyo-mad") },
+  { label: "ニコ", cls: "", img: "link-niconico.png", url: u(["sp", "nicovideo", "jp"], "/user/134011765") },
+  { label: "X", cls: "x", img: "link-x.jpeg", url: u(["x", "com"], "/PYY_poyoyo") },
+  { label: "oto", cls: "oto", img: "link-otomad.jpg", url: u(["otomad", "site"], "/@PYY") },
+  { label: "note", cls: "", img: "link-note.jpg", url: u(["note", "com"], "/pyy_poyoyo") }
 ];
 
 const nav = document.getElementById("links");
@@ -81,9 +85,9 @@ function ytIdOf(raw) {
 
 function toEmbedUrl(raw) {
   const nid = nicoIdOf(raw);
-  if (nid) return "https://nicovideo.jp" + nid;
+  if (nid) return u(["embed", "nicovideo", "jp"], "/watch/" + nid);
   const yid = ytIdOf(raw);
-  if (yid) return "https://youtube.com" + yid;
+  if (yid) return u(["www", "youtube", "com"], "/embed/" + yid);
   return "";
 }
 
@@ -92,11 +96,11 @@ function buildXShareUrl(it) {
   const nid = nicoIdOf(it.url);
   let text = "";
   if (nid) {
-    text = title + "\nhttps://nico.ms/" + nid + "?ref=twitter_cap_off\n\n#" + nid + "\n#ニコニコ動画";
+    text = title + "\n" + u(["nico", "ms"], "/" + nid + "?ref=twitter_cap_off") + "\n\n#" + nid + "\n#ニコニコ動画";
   } else {
     text = title + "\n" + String(it.url || "");
   }
-  return "https://x.com" + encodeURIComponent(text);
+  return u(["x", "com"], "/intent/tweet?text=" + encodeURIComponent(text));
 }
 
 function makeItemCard(it, autoOpen) {
