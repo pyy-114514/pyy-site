@@ -3,16 +3,12 @@ const WIP_ITEMS = [
   // { date: "2026-12-21", kind: "没動画", title: "短いテスト映像", file: "wip/test.mp4", memo: "動きの確認用" }
 ];
 
-function u(host, path) {
-  return "https://" + host + path;
-}
-
 const LINKS = [
-  { label: "YT", cls: "yt", img: "link-youtube.png", url: u("youtube.com", "/@poyoyo-mad") },
-  { label: "ニコ", cls: "", img: "link-niconico.png", url: u("sp.nicovideo.jp", "/user/134011765") },
-  { label: "X", cls: "x", img: "link-x.jpeg", url: u("x.com", "/PYY_poyoyo") },
-  { label: "oto", cls: "oto", img: "link-otomad.jpg", url: u("otomad.site", "/@PYY") },
-  { label: "note", cls: "", img: "link-note.jpg", url: u("note.com", "/pyy_poyoyo") }
+  { label: "YT", cls: "yt", img: "link-youtube.png", url: "https://youtube.com" },
+  { label: "ニコ", cls: "", img: "link-niconico.png", url: "https://nicovideo.jp" },
+  { label: "X", cls: "x", img: "link-x.jpeg", url: "https://x.com" },
+  { label: "oto", cls: "oto", img: "link-otomad.jpg", url: "https://otomad.site" },
+  { label: "note", cls: "", img: "link-note.jpg", url: "https://note.com" }
 ];
 
 const nav = document.getElementById("links");
@@ -42,12 +38,25 @@ document.getElementById("menu-btn").addEventListener("click", function () { setM
 document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
 drawerBg.addEventListener("click", function () { setMenu(false); });
 
-function showView(name) {
+function applyView(name) {
+  const valid = ["home", "archive", "wip"].indexOf(name) >= 0 ? name : "home";
   ["home", "archive", "wip"].forEach(function (v) {
-    document.getElementById("view-" + v).hidden = v !== name;
+    document.getElementById("view-" + v).hidden = v !== valid;
   });
   setMenu(false);
 }
+
+function showView(name) {
+  const target = name === "home" ? "" : "#" + name;
+  if (location.hash !== target) {
+    history.pushState(null, "", target || location.pathname + location.search);
+  }
+  applyView(name);
+}
+
+window.addEventListener("hashchange", function () {
+  applyView(location.hash.replace(/^#/, "") || "home");
+});
 
 document.querySelectorAll(".nav-item").forEach(function (btn) {
   btn.addEventListener("click", function () { showView(btn.dataset.view); });
@@ -60,22 +69,37 @@ document.querySelectorAll(".site-icon, .logo-wrap").forEach(function (el) {
   });
 });
 
+function nicoIdOf(raw) {
+  const m = String(raw || "").match(/((?:sm|nm|so)\d+)/);
+  return m ? m[1] : "";
+}
+
+function ytIdOf(raw) {
+  const m = String(raw || "").match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([0-9A-Za-z_-]{11})/);
+  return m ? m[1] : "";
+}
+
 function toEmbedUrl(raw) {
-  const s = String(raw || "");
-  const nico = s.match(/((?:sm|nm|so)\d+)/);
-  if (nico) {
-    const nicoHost = ["embed", "nicovideo", "jp"].join(".");
-    return u(nicoHost, "/watch/" + nico[1]);
-  }
-  const yt = s.match(/(?:v=|youtu\.be\/)([0-9A-Za-z_-]{11})/);
-  if (yt) {
-    const ytHost = ["www", "youtube", "com"].join(".");
-    return u(ytHost, "/embed/" + yt[1]);
-  }
+  const nid = nicoIdOf(raw);
+  if (nid) return "https://nicovideo.jp" + nid;
+  const yid = ytIdOf(raw);
+  if (yid) return "https://youtube.com" + yid;
   return "";
 }
 
-function makeVideoCard(it, autoOpen) {
+function buildXShareUrl(it) {
+  const title = String(it.title || "").trim();
+  const nid = nicoIdOf(it.url);
+  let text = "";
+  if (nid) {
+    text = title + "\nhttps://nico.ms/" + nid + "?ref=twitter_cap_off\n\n#" + nid + "\n#ニコニコ動画";
+  } else {
+    text = title + "\n" + String(it.url || "");
+  }
+  return "https://x.com" + encodeURIComponent(text);
+}
+
+function makeItemCard(it, autoOpen) {
   const card = document.createElement("div");
   card.className = "card";
 
@@ -92,9 +116,12 @@ function makeVideoCard(it, autoOpen) {
   a.textContent = it.title || "";
   card.appendChild(a);
 
+  const slot = document.createElement("div");
+  const actions = document.createElement("div");
+  actions.className = "action-row";
+
   const embed = toEmbedUrl(it.url);
   if (embed) {
-    const slot = document.createElement("div");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "mini-btn";
@@ -105,6 +132,8 @@ function makeVideoCard(it, autoOpen) {
       const f = document.createElement("iframe");
       f.className = "embed-frame";
       f.src = embed;
+      f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       f.allowFullscreen = true;
       slot.appendChild(f);
       btn.textContent = "× プレイヤーを閉じる";
@@ -120,35 +149,37 @@ function makeVideoCard(it, autoOpen) {
     });
 
     card.appendChild(slot);
-    card.appendChild(btn);
+    actions.appendChild(btn);
     if (autoOpen) openPlayer();
   }
+
+  if (it.url) {
+    const openLink = document.createElement("a");
+    openLink.className = "mini-btn";
+    openLink.href = it.url;
+    openLink.target = "_blank";
+    openLink.rel = "noopener";
+    openLink.textContent = "元サイトで開く";
+    actions.appendChild(openLink);
+
+    const share = document.createElement("a");
+    share.className = "mini-btn share-btn";
+    share.href = buildXShareUrl(it);
+    share.target = "_blank";
+    share.rel = "noopener";
+    share.textContent = "Xで共有";
+    actions.appendChild(share);
+  }
+
+  card.appendChild(actions);
   return card;
 }
 
-function drawVideos(boxId, items, autoOpen) {
+function drawItems(boxId, items, autoOpen) {
   const box = document.getElementById(boxId);
   box.innerHTML = "";
   items.forEach(function (it) {
-    box.appendChild(makeVideoCard(it, autoOpen));
-  });
-}
-
-function drawPosts(items) {
-  const box = document.getElementById("posts");
-  box.innerHTML = "";
-  items.forEach(function (it) {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = it.url || "#";
-    a.target = "_blank";
-    a.rel = "noopener";
-    const m = document.createElement("div");
-    m.className = "meta";
-    m.textContent = [it.date, it.source].filter(Boolean).join(" ・ ");
-    a.appendChild(m);
-    a.appendChild(document.createTextNode(it.title || ""));
-    box.appendChild(a);
+    box.appendChild(makeItemCard(it, autoOpen));
   });
 }
 
@@ -168,7 +199,7 @@ function renderArchive(pick) {
   const list = pick || filteredArchive();
   document.getElementById("archive-count").textContent =
     pick ? "ランダム表示（1件）" : list.length + "件見つかりました";
-  drawVideos("archive-list", list, Boolean(pick));
+  drawItems("archive-list", list, Boolean(pick));
 }
 
 document.getElementById("search-input").addEventListener("input", function () {
@@ -234,16 +265,20 @@ function renderWip() {
   });
 }
 
+applyView(location.hash.replace(/^#/, "") || "home");
+
 Promise.all([
   fetch("./feed.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
   fetch("./archive.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
 ]).then(function (res) {
   const feed = res[0] || {};
-  const videos = Array.isArray(feed.videos) ? feed.videos : [];
-  const posts = Array.isArray(feed.posts) ? feed.posts : [];
-  drawVideos("videos", videos, true);
-  drawPosts(posts);
-  allArchive = Array.isArray(res[1]) && res[1].length ? res[1] : videos;
+  const latest = Array.isArray(feed.latest)
+    ? feed.latest
+    : [].concat(feed.videos || [], feed.posts || []).sort(function (a, b) {
+        return (b.date || "").localeCompare(a.date || "");
+      });
+  drawItems("latest-list", latest, true);
+  allArchive = Array.isArray(res[1]) && res[1].length ? res[1] : latest;
   renderArchive();
 });
 
