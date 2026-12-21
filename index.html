@@ -63,6 +63,15 @@
     </section>
   </main>
 
-  <script>window.addEventListener("error",function(e){document.body.insertAdjacentHTML("afterbegin","<pre style='background:#fee;color:#900;padding:8px;white-space:pre-wrap;font-size:12px'>JS ERR: "+e.message+" ("+e.lineno+"行目)</pre>");});</script>
-  <script src="app.js?v=2"></script>
-<html>
+  <script>
+    window.addEventListener("error", function (e) {
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        "<pre style='background:#fee;color:#900;padding:8px;white-space:pre-wrap;font-size:12px'>JS ERR: " +
+          e.message + " (" + e.lineno + "行目)</pre>"
+      );
+    });
+  </script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
