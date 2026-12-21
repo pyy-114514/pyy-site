@@ -252,7 +252,7 @@ function renderWip() {
   if (!WIP_ITEMS.length) {
     const empty = document.createElement("div");
     empty.className = "meta";
-    empty.textContent = "まだ投稿はありません（app.js の WIP_ITEMS に追加できます）";
+    empty.textContent = "まだ投稿はありません（メモ：app.js の WIP_ITEMS に追加可能）";
     box.appendChild(empty);
     return;
   }
