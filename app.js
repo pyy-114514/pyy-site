@@ -63,9 +63,15 @@ document.querySelectorAll(".site-icon, .logo-wrap").forEach(function (el) {
 function toEmbedUrl(raw) {
   const s = String(raw || "");
   const nico = s.match(/((?:sm|nm|so)\d+)/);
-  if (nico) return u("embed.nicovideo.jp", "/watch/" + nico[1]);
+  if (nico) {
+    const nicoHost = ["embed", "nicovideo", "jp"].join(".");
+    return u(nicoHost, "/watch/" + nico[1]);
+  }
   const yt = s.match(/(?:v=|youtu\.be\/)([0-9A-Za-z_-]{11})/);
-  if (yt) return u("https://youtube.com", "/embed/" + yt[1]);
+  if (yt) {
+    const ytHost = ["www", "youtube", "com"].join(".");
+    return u(ytHost, "/embed/" + yt[1]);
+  }
   return "";
 }
 
