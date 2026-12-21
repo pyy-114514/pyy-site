@@ -16,17 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install yt-dlp
+        run: pip install yt-dlp
       - name: Fetch videos and posts
-        env:
-          YOUTUBE_CHANNEL_ID: ""
-          NICO_USER_ID: "134011765"
-          OTOMAD_USER: "PYY"
-          NOTE_USER: "pyy_poyoyo"
         run: python fetch_feed.py
-      - name: Commit feed.json
+      - name: Commit json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add feed.json
-          git diff --cached --quiet || git commit -m "Update feed.json"
+          git add feed.json archive.json
+          git diff --cached --quiet || git commit -m "Update feed and archive"
           git push
