@@ -76,13 +76,23 @@ document.querySelectorAll(".site-icon, .logo-wrap").forEach(function (el) {
 });
 
 function nicoIdOf(raw) {
-  const m = String(raw || "").match(/((?:sm|nm|so)\d+)/);
+  const m = String(raw || "").match(/((?:sm|nm|so)[0-9]+)/);
   return m ? m[1] : "";
 }
 
 function ytIdOf(raw) {
-  const m = String(raw || "").match(/(?:v=|youtu\.be\/|\/embed\/|\/shorts\/)([0-9A-Za-z_-]{11})/);
-  return m ? m[1] : "";
+  const s = String(raw || "");
+  const patterns = [
+    /[?&]v=([0-9A-Za-z_-]{11})/,
+    /youtu[.]be[/]([0-9A-Za-z_-]{11})/,
+    /[/]embed[/]([0-9A-Za-z_-]{11})/,
+    /[/]shorts[/]([0-9A-Za-z_-]{11})/
+  ];
+  for (let i = 0; i < patterns.length; i++) {
+    const m = s.match(patterns[i]);
+    if (m) return m[1];
+  }
+  return "";
 }
 
 function toEmbedUrl(raw) {
