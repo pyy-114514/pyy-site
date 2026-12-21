@@ -53,6 +53,13 @@ document.querySelectorAll(".nav-item").forEach(function (btn) {
   btn.addEventListener("click", function () { showView(btn.dataset.view); });
 });
 
+document.querySelectorAll(".site-icon, .logo-wrap").forEach(function (el) {
+  el.addEventListener("click", function () {
+    showView("home");
+    window.scrollTo(0, 0);
+  });
+});
+
 function toEmbedUrl(raw) {
   const s = String(raw || "");
   const nico = s.match(/((?:sm|nm|so)\d+)/);
