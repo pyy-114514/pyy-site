@@ -37,16 +37,8 @@
       <h2 class="heading">主な活動リンク</h2>
       <nav id="links" class="links"></nav>
 
-      <div class="cols">
-        <div>
-          <h2 class="col-title">新着動画</h2>
-          <div id="videos" class="box"></div>
-        </div>
-        <div>
-          <h2 class="col-title">新着投稿</h2>
-          <div id="posts" class="box"></div>
-        </div>
-      </div>
+      <h2 class="col-title">最新投稿</h2>
+      <div id="latest-list" class="box"></div>
     </section>
 
     <section id="view-archive" hidden>
@@ -57,7 +49,8 @@
           <button type="button" class="chip active" data-src="all">すべて</button>
           <button type="button" class="chip" data-src="ニコニコ">ニコニコ</button>
           <button type="button" class="chip" data-src="YouTube">YouTube</button>
-          <button type="button" id="random-btn" class="chip random">ランダム1本</button>
+          <button type="button" class="chip" data-src="note">note</button>
+          <button type="button" id="random-btn" class="chip random">ランダム1件</button>
         </div>
         <div id="archive-count" class="meta"></div>
         <div id="archive-list" class="stack"></div>
