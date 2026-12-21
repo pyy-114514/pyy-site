@@ -1,7 +1,4 @@
-b.dateconst WIP_ITEMS = [
-  // { date: "2026-12-21", kind: "没音声", title: "テスト音声", file: "wip/test.mp3", memo: "サビ前のボツ案" },
-  // { date: "2026-12-21", kind: "没動画", title: "短いテスト映像", file: "wip/test.mp4", memo: "動きの確認用" }
-];
+const WIP_ITEMS = [];
 
 function u(parts, path) {
   return "https://" + parts.join(".") + path;
@@ -16,36 +13,41 @@ const LINKS = [
 ];
 
 const nav = document.getElementById("links");
-LINKS.forEach(function (lk) {
-  const a = document.createElement("a");
-  a.className = ("link-btn " + lk.cls).trim();
-  a.href = lk.url;
-  a.target = "_blank";
-  a.rel = "noopener";
-  const img = document.createElement("img");
-  img.src = lk.img;
-  img.alt = lk.label;
-  img.onerror = function () { img.replaceWith(document.createTextNode(lk.label)); };
-  a.appendChild(img);
-  nav.appendChild(a);
-});
+if (nav) {
+  LINKS.forEach(function (lk) {
+    const a = document.createElement("a");
+    a.className = ("link-btn " + lk.cls).trim();
+    a.href = lk.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    const img = document.createElement("img");
+    img.src = lk.img;
+    img.alt = lk.label;
+    img.onerror = function () { img.replaceWith(document.createTextNode(lk.label)); };
+    a.appendChild(img);
+    nav.appendChild(a);
+  });
+}
 
 const drawer = document.getElementById("drawer");
 const drawerBg = document.getElementById("drawer-bg");
 
 function setMenu(open) {
-  drawer.hidden = !open;
-  drawerBg.hidden = !open;
+  if (drawer) drawer.hidden = !open;
+  if (drawerBg) drawerBg.hidden = !open;
 }
 
-document.getElementById("menu-btn").addEventListener("click", function () { setMenu(true); });
-document.getElementById("menu-close").addEventListener("click", function () { setMenu(false); });
-drawerBg.addEventListener("click", function () { setMenu(false); });
+const menuBtn = document.getElementById("menu-btn");
+const menuClose = document.getElementById("menu-close");
+if (menuBtn) menuBtn.addEventListener("click", function () { setMenu(true); });
+if (menuClose) menuClose.addEventListener("click", function () { setMenu(false); });
+if (drawerBg) drawerBg.addEventListener("click", function () { setMenu(false); });
 
 function applyView(name) {
   const valid = ["home", "archive", "wip"].indexOf(name) >= 0 ? name : "home";
   ["home", "archive", "wip"].forEach(function (v) {
-    document.getElementById("view-" + v).hidden = v !== valid;
+    const el = document.getElementById("view-" + v);
+    if (el) el.hidden = v !== valid;
   });
   setMenu(false);
 }
@@ -94,12 +96,10 @@ function toEmbedUrl(raw) {
 function buildXShareUrl(it) {
   const title = String(it.title || "").trim();
   const nid = nicoIdOf(it.url);
-  let text = "";
-  if (nid) {
-    text = title + "\n" + u(["nico", "ms"], "/" + nid + "?ref=twitter_cap_off") + "\n\n#" + nid + "\n#ニコニコ動画";
-  } else {
-    text = title + "\n" + String(it.url || "");
-  }
+  const nl = String.fromCharCode(10);
+  const text = nid
+    ? title + nl + u(["nico", "ms"], "/" + nid + "?ref=twitter_cap_off") + nl + nl + "#" + nid + nl + "#ニコニコ動画"
+    : title + nl + String(it.url || "");
   return u(["x", "com"], "/intent/tweet?text=" + encodeURIComponent(text));
 }
 
@@ -181,6 +181,7 @@ function makeItemCard(it, autoOpen) {
 
 function drawItems(boxId, items, autoOpen) {
   const box = document.getElementById(boxId);
+  if (!box) return;
   box.innerHTML = "";
   items.forEach(function (it) {
     box.appendChild(makeItemCard(it, autoOpen));
@@ -191,7 +192,8 @@ let allArchive = [];
 let activeSrc = "all";
 
 function filteredArchive() {
-  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const input = document.getElementById("search-input");
+  const q = input ? input.value.trim().toLowerCase() : "";
   return allArchive.filter(function (it) {
     const srcOk = activeSrc === "all" || it.source === activeSrc;
     const textOk = !q || String(it.title || "").toLowerCase().includes(q);
@@ -201,14 +203,17 @@ function filteredArchive() {
 
 function renderArchive(pick) {
   const list = pick || filteredArchive();
-  document.getElementById("archive-count").textContent =
-    pick ? "ランダム表示（1件）" : list.length + "件見つかりました";
+  const cnt = document.getElementById("archive-count");
+  if (cnt) {
+    cnt.textContent = pick ? "ランダム表示（1件）" : list.length + "件見つかりました";
+  }
   drawItems("archive-list", list, Boolean(pick));
 }
 
-document.getElementById("search-input").addEventListener("input", function () {
-  renderArchive();
-});
+const searchInput = document.getElementById("search-input");
+if (searchInput) {
+  searchInput.addEventListener("input", function () { renderArchive(); });
+}
 
 document.querySelectorAll(".chip[data-src]").forEach(function (chip) {
   chip.addEventListener("click", function () {
@@ -220,15 +225,19 @@ document.querySelectorAll(".chip[data-src]").forEach(function (chip) {
   });
 });
 
-document.getElementById("random-btn").addEventListener("click", function () {
-  const pool = filteredArchive();
-  if (!pool.length) return;
-  const one = pool[Math.floor(Math.random() * pool.length)];
-  renderArchive([one]);
-});
+const randomBtn = document.getElementById("random-btn");
+if (randomBtn) {
+  randomBtn.addEventListener("click", function () {
+    const pool = filteredArchive();
+    if (!pool.length) return;
+    const one = pool[Math.floor(Math.random() * pool.length)];
+    renderArchive([one]);
+  });
+}
 
 function renderWip() {
   const box = document.getElementById("wip-list");
+  if (!box) return;
   box.innerHTML = "";
   if (!WIP_ITEMS.length) {
     const empty = document.createElement("div");
@@ -271,12 +280,12 @@ function renderWip() {
 
 applyView(location.hash.replace(/^#/, "") || "home");
 
+const allowed = ["ニコニコ", "YouTube", "note"];
 Promise.all([
   fetch("./feed.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
   fetch("./archive.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
 ]).then(function (res) {
   const feed = res[0] || {};
-  const allowed = ["ニコニコ", "YouTube", "note"];
   const rawLatest = Array.isArray(feed.latest)
     ? feed.latest
     : [].concat(feed.videos || [], feed.posts || []).sort(function (a, b) {
