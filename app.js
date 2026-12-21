@@ -12,7 +12,7 @@ const LINKS = [
   { label: "ニコ", cls: "", img: "link-niconico.png", url: u("sp.nicovideo.jp", "/user/134011765") },
   { label: "X", cls: "x", img: "link-x.jpeg", url: u("x.com", "/PYY_poyoyo") },
   { label: "oto", cls: "oto", img: "link-otomad.jpg", url: u("otomad.site", "/@PYY") },
-  { label: "note", cls: "", img: "link-note.png", url: u("note.com", "/pyy_poyoyo") }
+  { label: "note", cls: "", img: "link-note.jpg", url: u("note.com", "/pyy_poyoyo") }
 ];
 
 const nav = document.getElementById("links");
