@@ -3,346 +3,472 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ポヨヨ・サイト</title>
+  <title>ぽよよのサイト</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
-      background: #ffffff;
-      color: #111111;
-    }
-
-    .site-header {
-      background: #c7c7c7;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .site-icon {
-      width: 68px;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 6px;
-      background: #eeeeee;
-      flex-shrink: 0;
-    }
-
-    .site-title {
-      margin: 0;
-      font-size: clamp(24px, 7.6vw, 54px);
-      line-height: 1.1;
-      color: #ff79b0;
-      -webkit-text-stroke: 6px #111111;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 2px #ffffff);
-      letter-spacing: -0.02em;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 16px 12px 40px;
-    }
-
-    .section-heading {
-      margin: 0 0 12px;
-      font-size: clamp(18px, 4.8vw, 28px);
-      line-height: 1.25;
-      color: #ffffff;
-      -webkit-text-stroke: 5px #111111;
-      paint-order: stroke fill;
-    }
-
-    .links-row {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: clamp(8px, 2.2vw, 18px);
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      text-decoration: none;
-      transition: transform 0.12s ease;
-      overflow: hidden;
-    }
-
-    .link-btn:active {
-      transform: scale(0.95);
-    }
-
-    .link-youtube {
-      background: #ff0000;
-      border-radius: 22% / 30%;
-      aspect-ratio: 4 / 3;
-      color: #ffffff;
-    }
-
-    .link-niconico {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    .link-x {
-      background: #000000;
-      color: #ffffff;
-      border-radius: 4px;
-    }
-
-    .link-otomad {
-      background: #a47db8;
-      color: #ffffff;
-      border-radius: 4px;
-    }
-
-    .link-note {
-      background: #ffffff;
-      color: #111111;
-      border: 1px solid #ececec;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-      font-size: clamp(22px, 6.2vw, 40px);
-      font-weight: 900;
-      font-family: Arial, sans-serif;
-    }
-
-    .link-btn svg {
-      width: 68%;
-      height: 68%;
-      display: block;
-    }
-
-    .columns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(10px, 3vw, 28px);
-    }
-
-    .col-heading {
-      margin: 0 0 10px;
-      text-align: center;
-      font-size: clamp(16px, 4.4vw, 26px);
-      line-height: 1.2;
-      color: #ffffff;
-      -webkit-text-stroke: 5px #111111;
-      paint-order: stroke fill;
-      white-space: nowrap;
-    }
-
-    .gray-box {
-      background: #e2e2e2;
-      min-height: 240px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card {
-      display: block;
-      background: #ffffff;
-      padding: 8px;
-      border: 2px solid #111111;
-      border-radius: 6px;
-      text-decoration: none;
-      color: #111111;
-      font-family: sans-serif;
-      font-size: 13px;
-      line-height: 1.4;
-    }
-
-    .card video,
-    .card iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 4px;
-      display: block;
-      margin-bottom: 6px;
-      background: #000000;
-    }
-
-    .card-date {
-      font-size: 11px;
-      color: #666666;
-    }
-
-    .card-title {
-      font-weight: 700;
-      word-break: break-word;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <img class="site-icon" src="icon.png" alt="ポヨヨ・サイト アイコン" onerror="this.style.visibility='hidden'">
-    <h1 class="site-title">ポヨヨ・サイト</h1>
+    <img class="site-icon" src="icon.jpg" alt="ぽよよアイコン" onerror="this.style.display='none'">
+    <div class="logo-wrap">
+      <img
+        class="site-logo"
+        src="logo.png"
+        alt="ぽよよのサイト"
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+      >
+      <h1 class="site-title-fallback" id="logo-fallback" style="display:none;">ぽよよのサイト</h1>
+    </div>
   </header>
+  <div class="stripe-bar"></div>
 
   <main class="container">
-    <h2 class="section-heading">・主な活動リンク</h2>
+    <h2 class="section-heading">主な活動リンク</h2>
 
     <nav class="links-row" aria-label="主な活動リンク">
       <a class="link-btn link-youtube" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="9,6 19,12 9,18"></polygon>
-        </svg>
+        <img src="link-youtube.png" alt="YouTube">
       </a>
-
       <a class="link-btn link-niconico" href="https://nicovideo.jp" target="_blank" rel="noopener" aria-label="ニコニコ動画">
-        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M22 10 L32 19 L42 10"></path>
-          <rect x="8" y="19" width="48" height="33" rx="4"></rect>
-          <circle cx="21" cy="31" r="2.2" fill="currentColor" stroke="none"></circle>
-          <circle cx="43" cy="29" r="2.2" fill="currentColor" stroke="none"></circle>
-          <polygon points="32,37 28,43 36,43" fill="currentColor" stroke="none"></polygon>
-          <line x1="18" y1="52" x2="14" y2="58"></line>
-          <line x1="46" y1="52" x2="50" y2="58"></line>
-        </svg>
+        <img src="link-niconico.png" alt="ニコニコ動画">
       </a>
-
       <a class="link-btn link-x" href="https://x.com" target="_blank" rel="noopener" aria-label="X">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M4 4l11.5 16h4.5L8.5 4H4z"></path>
-          <path d="M20 4L4 20"></path>
-        </svg>
+        <img src="link-x.jpeg" alt="X">
       </a>
-
       <a class="link-btn link-otomad" href="https://otomad.site" target="_blank" rel="noopener" aria-label="オトマッド・サイト">
-        <svg viewBox="0 0 64 64" fill="currentColor">
-          <ellipse cx="26" cy="20" rx="5" ry="11" transform="rotate(-25 26 20)"></ellipse>
-          <ellipse cx="42" cy="24" rx="11" ry="5" transform="rotate(-15 42 24)"></ellipse>
-          <ellipse cx="40" cy="42" rx="5" ry="11" transform="rotate(-35 40 42)"></ellipse>
-          <ellipse cx="22" cy="40" rx="11" ry="5" transform="rotate(-35 22 40)"></ellipse>
-        </svg>
+        <img src="link-otomad.jpg" alt="オトマッド・サイト">
       </a>
-
       <a class="link-btn link-note" href="https://note.com" target="_blank" rel="noopener" aria-label="note">
-        n
+        <img src="link-note.png" alt="note">
       </a>
     </nav>
 
     <section class="columns">
       <div>
         <h2 class="col-heading">新着動画</h2>
-        <div class="gray-box" id="videos-list"></div>
+        <div class="panel-box" id="videos-list"></div>
       </div>
-
       <div>
         <h2 class="col-heading">新着投稿</h2>
-        <div class="gray-box" id="posts-list"></div>
+        <div class="panel-box" id="posts-list"></div>
       </div>
     </section>
   </main>
 
-  <script>
-    const MANUAL_VIDEOS = [
-      { source: "ニコニコ", date: "2026-12-19", title: "叢雨ハネムーン", nicovideoId: "sm47184874" }
-    ];
-
-    const MANUAL_POSTS = [
-      { source: "note", date: "2026-12-19", title: "note の記事一覧を見る", url: "https://note.com" }
-    ];
-
-    function buildPlayerUrl(base, id) {
-      return base + encodeURIComponent(id);
-    }
-
-    function renderVideos(items) {
-      const box = document.getElementById("videos-list");
-      box.innerHTML = "";
-      items.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        if (item.nicovideoId) {
-          const iframe = document.createElement("iframe");
-          iframe.src = buildPlayerUrl("https://nicovideo.jp", item.nicovideoId);
-          iframe.title = item.title || "";
-          iframe.allowFullscreen = true;
-          card.appendChild(iframe);
-        } else if (item.youtubeId) {
-          const iframe = document.createElement("iframe");
-          iframe.src = buildPlayerUrl("https://youtube.com", item.youtubeId);
-          iframe.title = item.title || "";
-          iframe.allowFullscreen = true;
-          card.appendChild(iframe);
-        } else if (item.mp4) {
-          const video = document.createElement("video");
-          video.src = item.mp4;
-          video.controls = true;
-          video.playsInline = true;
-          card.appendChild(video);
-        }
-
-        const meta = document.createElement("div");
-        meta.className = "card-date";
-        meta.textContent = [item.date, item.source].filter(Boolean).join(" ・ ");
-
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = item.title || "";
-
-        card.append(meta, title);
-        box.appendChild(card);
-      });
-    }
-
-    function renderPosts(items) {
-      const box = document.getElementById("posts-list");
-      box.innerHTML = "";
-      items.forEach((item) => {
-        const el = document.createElement(item.url ? "a" : "div");
-        el.className = "card";
-        if (item.url) {
-          el.href = item.url;
-          el.target = "_blank";
-          el.rel = "noopener";
-        }
-
-        const meta = document.createElement("div");
-        meta.className = "card-date";
-        meta.textContent = [item.date, item.source].filter(Boolean).join(" ・ ");
-
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = item.title || "";
-
-        el.append(meta, title);
-        box.appendChild(el);
-      });
-    }
-
-    async function loadAll() {
-      let feed = { videos: [], posts: [] };
-      try {
-        const res = await fetch("./feed.json?t=" + Date.now());
-        if (res.ok) feed = await res.json();
-      } catch (_) {}
-
-      const videos = [...MANUAL_VIDEOS, ...(feed.videos || [])]
-        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      const posts = [...MANUAL_POSTS, ...(feed.posts || [])]
-        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-      renderVideos(videos);
-      renderPosts(posts);
-    }
-
-    loadAll();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
+  color: #141414;
+  background-color: #fff6fa;
+  background-image: radial-gradient(#f7b7d4 1.6px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+
+.site-header {
+  background: linear-gradient(135deg, #ffe3f0 0%, #fff0d9 100%);
+  border-bottom: 4px solid #141414;
+  padding: 14px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.site-icon {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 16px;
+  border: 3px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
+  background: #ffffff;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.site-logo {
+  max-width: min(72vw, 460px);
+  max-height: 92px;
+  width: auto;
+  height: auto;
+  display: block;
+  filter: drop-shadow(3px 3px 0 #141414);
+}
+
+.site-title-fallback {
+  margin: 0;
+  font-size: clamp(24px, 7.2vw, 48px);
+  line-height: 1.1;
+  color: #ff6fae;
+  -webkit-text-stroke: 6px #141414;
+  paint-order: stroke fill;
+  filter: drop-shadow(3px 3px 0 #141414);
+}
+
+.stripe-bar {
+  height: 10px;
+  border-bottom: 3px solid #141414;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ff6fae 0px,
+    #ff6fae 12px,
+    #ffb36b 12px,
+    #ffb36b 24px
+  );
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 12px 44px;
+}
+
+.section-heading {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 4px 14px;
+  font-size: clamp(16px, 4.4vw, 24px);
+  line-height: 1.3;
+  color: #ffffff;
+  background: #141414;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #ff6fae;
+}
+
+.links-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(8px, 2.2vw, 16px);
+  margin-bottom: 28px;
+}
+
+.link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  border-radius: 16px;
+  border: 3px solid #141414;
+  box-shadow: 4px 4px 0 #141414;
+  text-decoration: none;
+  background: #ffffff;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  overflow: hidden;
+}
+
+.link-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #141414;
+}
+
+.link-youtube { background: #ff0000; }
+.link-niconico { background: #ffffff; }
+.link-x { background: #000000; }
+.link-otomad { background: #9b6fb0; }
+.link-note { background: #ffffff; }
+
+.link-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 3vw, 24px);
+  align-items: start;
+}
+
+.col-heading {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: clamp(16px, 4.4vw, 24px);
+  line-height: 1.25;
+  color: #141414;
+  background: #fff3b0;
+  border: 3px solid #141414;
+  border-radius: 12px;
+  padding: 6px 8px;
+  box-shadow: 4px 4px 0 #141414;
+}
+
+.panel-box {
+  background: #ffffff;
+  border: 3px solid #141414;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #141414;
+  min-height: 220px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #fffafc;
+  padding: 8px;
+  border: 2.5px solid #141414;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #141414;
+  color: #141414;
+  font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-decoration: none;
+  display: block;
+}
+
+.player-slot iframe,
+.player-slot video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 8px;
+  background: #000000;
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1.5px solid #141414;
+  border-radius: 999px;
+  background: #ffe3f0;
+}
+
+.card-date {
+  font-size: 11px;
+  color: #555555;
+  margin-left: 4px;
+}
+
+.card-title {
+  display: block;
+  font-weight: 800;
+  color: #141414;
+  text-decoration: none;
+  word-break: break-word;
+  margin: 2px 0 8px;
+}
+
+.card-title:hover {
+  text-decoration: underline;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-btn {
+  display: inline-block;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+  color: #141414;
+  background: #ffd166;
+  border: 2px solid #141414;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #141414;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mini-btn.play {
+  background: #ff99c8;
+}
+
+.mini-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #141414;
+}
+const MANUAL_VIDEOS = [
+  {
+    source: "ニコニコ",
+    date: "2026-12-19",
+    title: "叢雨ハネムーン",
+    nicovideoId: "sm47184874",
+    url: "https://nicovideo.jp"
+  }
+];
+
+const MANUAL_POSTS = [
+  {
+    source: "note",
+    date: "2026-12-19",
+    title: "note の記事一覧を見る",
+    url: "https://note.com"
+  }
+];
+
+function watchUrlOf(item) {
+  if (item.url) return item.url;
+  if (item.nicovideoId) {
+    return "https://nicovideo.jp" + encodeURIComponent(item.nicovideoId);
+  }
+  if (item.youtubeId) {
+    return "https://youtube.com" + encodeURIComponent(item.youtubeId);
+  }
+  return "";
+}
+
+function embedUrlOf(item) {
+  if (item.nicovideoId) {
+    return "https://nicovideo.jp" + encodeURIComponent(item.nicovideoId);
+  }
+  if (item.youtubeId) {
+    return "https://youtube.com" + encodeURIComponent(item.youtubeId);
+  }
+  return "";
+}
+
+function makeMeta(item) {
+  const row = document.createElement("div");
+  if (item.source) {
+    const badge = document.createElement("span");
+    badge.className = "card-badge";
+    badge.textContent = item.source;
+    row.appendChild(badge);
+  }
+  if (item.date) {
+    const dateEl = document.createElement("span");
+    dateEl.className = "card-date";
+    dateEl.textContent = item.date;
+    row.appendChild(dateEl);
+  }
+  return row;
+}
+
+function renderVideos(items) {
+  const box = document.getElementById("videos-list");
+  box.innerHTML = "";
+  items.forEach(function (item) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const slot = document.createElement("div");
+    slot.className = "player-slot";
+    card.appendChild(slot);
+    card.appendChild(makeMeta(item));
+
+    const linkUrl = watchUrlOf(item);
+    const titleEl = document.createElement(linkUrl ? "a" : "div");
+    titleEl.className = "card-title";
+    titleEl.textContent = item.title || "";
+    if (linkUrl) {
+      titleEl.href = linkUrl;
+      titleEl.target = "_blank";
+      titleEl.rel = "noopener";
+    }
+    card.appendChild(titleEl);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const embedUrl = embedUrlOf(item);
+    if (embedUrl || item.mp4) {
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "mini-btn play";
+      playBtn.textContent = "ここで再生";
+      playBtn.addEventListener("click", function () {
+        if (slot.hasChildNodes()) {
+          slot.innerHTML = "";
+          playBtn.textContent = "ここで再生";
+          return;
+        }
+        const media = document.createElement(item.mp4 ? "video" : "iframe");
+        media.src = item.mp4 || embedUrl;
+        if (item.mp4) {
+          media.controls = true;
+          media.playsInline = true;
+        } else {
+          media.title = item.title || "";
+          media.allowFullscreen = true;
+        }
+        slot.appendChild(media);
+        playBtn.textContent = "閉じる";
+      });
+      actions.appendChild(playBtn);
+    }
+
+    if (linkUrl) {
+      const openBtn = document.createElement("a");
+      openBtn.className = "mini-btn";
+      openBtn.href = linkUrl;
+      openBtn.target = "_blank";
+      openBtn.rel = "noopener";
+      openBtn.textContent = (item.source || "本家") + "で見る";
+      actions.appendChild(openBtn);
+    }
+
+    card.appendChild(actions);
+    box.appendChild(card);
+  });
+}
+
+function renderPosts(items) {
+  const box = document.getElementById("posts-list");
+  box.innerHTML = "";
+  items.forEach(function (item) {
+    const el = document.createElement(item.url ? "a" : "div");
+    el.className = "card";
+    if (item.url) {
+      el.href = item.url;
+      el.target = "_blank";
+      el.rel = "noopener";
+    }
+    const titleEl = document.createElement("div");
+    titleEl.className = "card-title";
+    titleEl.textContent = item.title || "";
+    el.appendChild(makeMeta(item));
+    el.appendChild(titleEl);
+    box.appendChild(el);
+  });
+}
+
+async function loadAll() {
+  let feed = { videos: [], posts: [] };
+  try {
+    const res = await fetch("./feed.json?t=" + Date.now());
+    if (res.ok) feed = await res.json();
+  } catch (_) {}
+
+  const fv = Array.isArray(feed.videos) ? feed.videos : [];
+  const fp = Array.isArray(feed.posts) ? feed.posts : [];
+  const byDate = function (a, b) {
+    return (b.date || "").localeCompare(a.date || "");
+  };
+
+  renderVideos(MANUAL_VIDEOS.concat(fv).sort(byDate));
+  renderPosts(MANUAL_POSTS.concat(fp).sort(byDate));
+}
+
+loadAll();
