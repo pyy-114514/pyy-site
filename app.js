@@ -1,4 +1,4 @@
-const WIP_ITEMS = [
+b.dateconst WIP_ITEMS = [
   // { date: "2026-12-21", kind: "没音声", title: "テスト音声", file: "wip/test.mp3", memo: "サビ前のボツ案" },
   // { date: "2026-12-21", kind: "没動画", title: "短いテスト映像", file: "wip/test.mp4", memo: "動きの確認用" }
 ];
@@ -276,13 +276,20 @@ Promise.all([
   fetch("./archive.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
 ]).then(function (res) {
   const feed = res[0] || {};
-  const latest = Array.isArray(feed.latest)
+  const allowed = ["ニコニコ", "YouTube", "note"];
+  const rawLatest = Array.isArray(feed.latest)
     ? feed.latest
     : [].concat(feed.videos || [], feed.posts || []).sort(function (a, b) {
         return (b.date || "").localeCompare(a.date || "");
       });
+  const latest = rawLatest.filter(function (it) {
+    return allowed.indexOf(it.source) >= 0;
+  });
   drawItems("latest-list", latest, true);
-  allArchive = Array.isArray(res[1]) && res[1].length ? res[1] : latest;
+  const rawArchive = Array.isArray(res[1]) && res[1].length ? res[1] : latest;
+  allArchive = rawArchive.filter(function (it) {
+    return allowed.indexOf(it.source) >= 0;
+  });
   renderArchive();
 });
 
