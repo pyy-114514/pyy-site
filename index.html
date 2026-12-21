@@ -4,183 +4,72 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ぽよよのサイト</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: sans-serif;
-      color: #141414;
-      background-color: #fff6fa;
-      background-image: radial-gradient(#f7b7d4 1.6px, transparent 1.6px);
-      background-size: 18px 18px;
-    }
-    .site-header {
-      background: linear-gradient(135deg, #ffe3f0, #fff0d9);
-      border-bottom: 4px solid #141414;
-      padding: 14px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .site-icon {
-      width: 66px;
-      height: 66px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 3px solid #141414;
-      box-shadow: 4px 4px 0 #141414;
-      transform: rotate(-3deg);
-    }
-    .site-logo { max-width: 72vw; max-height: 90px; display: block; }
-    .container { max-width: 960px; margin: 0 auto; padding: 18px 12px 40px; }
-    .heading {
-      display: inline-block;
-      margin: 0 0 12px;
-      padding: 4px 14px;
-      color: #fff;
-      background: #141414;
-      border-radius: 999px;
-      box-shadow: 4px 4px 0 #ff6fae;
-      font-size: 16px;
-    }
-    .links {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1 / 1;
-      padding: 5px;
-      border-radius: 14px;
-      border: 3px solid #141414;
-      box-shadow: 3px 3px 0 #141414;
-      background: #fff;
-      text-decoration: none;
-      color: #141414;
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-    }
-    .link-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .yt { background: #ff0000; color: #fff; }
-    .x { background: #000000; color: #fff; }
-    .oto { background: #9b6fb0; color: #fff; }
-    .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .col-title {
-      margin: 0 0 10px;
-      padding: 6px;
-      text-align: center;
-      font-size: 16px;
-      background: #fff3b0;
-      border: 3px solid #141414;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #141414;
-    }
-    .box {
-      background: #fff;
-      border: 3px solid #141414;
-      border-radius: 14px;
-      box-shadow: 4px 4px 0 #141414;
-      padding: 8px;
-      min-height: 160px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .card {
-      display: block;
-      padding: 8px;
-      border: 2px solid #141414;
-      border-radius: 10px;
-      background: #fffafc;
-      color: #141414;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      word-break: break-word;
-    }
-    .meta { font-size: 10px; color: #555; font-weight: 400; margin-bottom: 3px; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <img class="site-icon" src="icon.jpg" alt="ぽよよ" onerror="this.style.display='none'">
-    <img class="site-logo" src="logo.png" alt="ぽよよのサイト" onerror="this.replaceWith(document.createTextNode('ぽよよのサイト'))">
+    <div class="logo-wrap">
+      <img
+        class="site-logo"
+        src="logo.png"
+        alt="ぽよよのサイト"
+        onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';"
+      >
+      <span id="logo-text" class="logo-text" style="display:none;">ぽよよのサイト</span>
+    </div>
+    <button type="button" id="menu-btn" class="menu-btn" aria-label="メニュー">≡</button>
   </header>
 
-  <main class="container">
-    <h2 class="heading">主な活動リンク</h2>
-    <nav class="links" id="links"></nav>
+  <div id="drawer-bg" class="drawer-bg" hidden></div>
+  <nav id="drawer" class="drawer" hidden aria-label="サイトメニュー">
+    <div class="drawer-head">
+      <span>メニュー</span>
+      <button type="button" id="menu-close" class="close-btn" aria-label="閉じる">×</button>
+    </div>
+    <button type="button" class="nav-item" data-view="home">トップ</button>
+    <button type="button" class="nav-item" data-view="archive">過去作検索</button>
+    <button type="button" class="nav-item" data-view="wip">没動画・没音声・進捗</button>
+  </nav>
 
-    <section class="cols">
-      <div>
-        <h2 class="col-title">新着動画</h2>
-        <div class="box" id="videos"></div>
+  <main class="container">
+    <section id="view-home">
+      <h2 class="heading">主な活動リンク</h2>
+      <nav id="links" class="links"></nav>
+
+      <div class="cols">
+        <div>
+          <h2 class="col-title">新着動画</h2>
+          <div id="videos" class="box"></div>
+        </div>
+        <div>
+          <h2 class="col-title">新着投稿</h2>
+          <div id="posts" class="box"></div>
+        </div>
       </div>
-      <div>
-        <h2 class="col-title">新着投稿</h2>
-        <div class="box" id="posts"></div>
+    </section>
+
+    <section id="view-archive" hidden>
+      <h2 class="heading">過去作検索</h2>
+      <div class="box">
+        <input id="search-input" class="search-input" type="search" placeholder="タイトルで検索...">
+        <div class="filter-row">
+          <button type="button" class="chip active" data-src="all">すべて</button>
+          <button type="button" class="chip" data-src="ニコニコ">ニコニコ</button>
+          <button type="button" class="chip" data-src="YouTube">YouTube</button>
+          <button type="button" id="random-btn" class="chip random">ランダム1本</button>
+        </div>
+        <div id="archive-count" class="meta"></div>
+        <div id="archive-list" class="stack"></div>
       </div>
+    </section>
+
+    <section id="view-wip" hidden>
+      <h2 class="heading">没動画・没音声・進捗</h2>
+      <div id="wip-list" class="box"></div>
     </section>
   </main>
 
-  <script>
-    function u(host, path) {
-      return "https://" + host + path;
-    }
-
-    const LINKS = [
-      { label: "YT", cls: "yt", img: "link-youtube.png", url: u("youtube.com", "/@poyoyo-mad") },
-      { label: "ニコ", cls: "", img: "link-niconico.png", url: u("sp.nicovideo.jp", "/user/134011765") },
-      { label: "X", cls: "x", img: "link-x.jpeg", url: u("x.com", "/PYY_poyoyo") },
-      { label: "oto", cls: "oto", img: "link-otomad.jpg", url: u("otomad.site", "/@PYY") },
-      { label: "note", cls: "", img: "link-note.png", url: u("note.com", "/pyy_poyoyo") }
-    ];
-
-    const nav = document.getElementById("links");
-    LINKS.forEach(function (lk) {
-      const a = document.createElement("a");
-      a.className = ("link-btn " + lk.cls).trim();
-      a.href = lk.url;
-      a.target = "_blank";
-      a.rel = "noopener";
-      const img = document.createElement("img");
-      img.src = lk.img;
-      img.alt = lk.label;
-      img.onerror = function () { img.replaceWith(document.createTextNode(lk.label)); };
-      a.appendChild(img);
-      nav.appendChild(a);
-    });
-
-    function draw(id, items) {
-      const box = document.getElementById(id);
-      box.innerHTML = "";
-      items.forEach(function (it) {
-        const a = document.createElement("a");
-        a.className = "card";
-        a.href = it.url || "#";
-        a.target = "_blank";
-        a.rel = "noopener";
-        const m = document.createElement("div");
-        m.className = "meta";
-        m.textContent = [it.date, it.source].filter(Boolean).join(" ・ ");
-        a.appendChild(m);
-        a.appendChild(document.createTextNode(it.title || ""));
-        box.appendChild(a);
-      });
-    }
-
-    fetch("./feed.json?t=" + Date.now())
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        draw("videos", Array.isArray(d.videos) ? d.videos : []);
-        draw("posts", Array.isArray(d.posts) ? d.posts : []);
-      });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
