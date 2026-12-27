@@ -25,6 +25,18 @@
       "url": "https://www.nicovideo.jp/watch/sm47131649"
     },
     {
+      "source": "YouTube",
+      "date": "2026-11-29",
+      "title": "【ゆゆうたMAD】ボイパ笑点",
+      "url": "https://www.youtube.com/watch?v=h2YiJ6rpE7I"
+    },
+    {
+      "source": "YouTube",
+      "date": "2026-11-22",
+      "title": "九月のホモガキン",
+      "url": "https://www.youtube.com/watch?v=jzZddannqnA"
+    },
+    {
       "source": "note",
       "date": "2026-11-22",
       "title": "BlueSkyにアホみたいなアカウントを持ってるのでご紹介",
@@ -43,25 +55,11 @@
       "url": "https://www.nicovideo.jp/watch/sm47061900"
     },
     {
-      "source": "ニコニコ",
-      "date": "2026-11-11",
-      "title": "ポッキー祭り",
-      "url": "https://www.nicovideo.jp/watch/sm47007461"
-    },
-    {
-      "source": "note",
-      "date": "2026-11-06",
-      "title": "今日は何の日？【11/06】",
-      "url": "https://note.com/pyy_poyoyo/n/n334f820403c5"
-    },
-    {
-      "source": "note",
-      "date": "2026-10-12",
-      "title": "てかさあ",
-      "url": "https://note.com/pyy_poyoyo/n/ncb0dce7d79ff"
+      "source": "YouTube",
+      "date": "2026-11-19",
+      "title": "儚い手毬",
+      "url": "https://www.youtube.com/watch?v=hGOJnjKDpIs"
     }
   ],
-  "errors": [
-    "yt_rss: <HTTPError 503: 'Service Unavailable'>"
-  ]
+  "errors": []
 }
